@@ -254,6 +254,58 @@ textarea{
   border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-3)}
 
 
+/* ---------- booked-trip tabs (folder tabs, Cruise Packing style) ---------- */
+.ftabs{
+  position:sticky;top:var(--barh,49px);z-index:2;
+  background:rgba(250,249,246,.94);backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--fill,var(--accent));margin-top:1.6rem;
+}
+.ftabs .in{width:var(--wrap);margin:0 auto;display:flex;gap:.3rem;overflow-x:auto;
+  scrollbar-width:none;padding-top:.55rem}
+.ftabs .in::-webkit-scrollbar{display:none}
+.ftab{flex:0 0 auto;position:relative;padding:.42rem .85rem .42rem 1.45rem;
+  border-radius:9px 13px 0 0;background:var(--linen-3);color:var(--ink-2);
+  font:500 .84rem/1.3 var(--sans);transform:translateY(2px);transition:.15s}
+.ftab::before{content:"";position:absolute;left:.55rem;top:50%;width:7px;height:7px;border-radius:50%;
+  transform:translateY(-50%);background:var(--linen);box-shadow:inset 0 0 0 1.5px currentColor}
+.ftab[aria-selected="true"]{background:var(--fill,var(--accent));color:#FBF7F0;transform:none;font-weight:700}
+.ftab .pct{font-weight:500;font-size:.74rem;opacity:.8;margin-left:.3rem}
+.tpanel[hidden]{display:none}
+
+.legs{list-style:none;margin:0;padding:0}
+.legs li{display:grid;grid-template-columns:7.4rem 1fr;gap:.2rem .9rem;padding:.8rem 0;border-top:1px solid var(--rule)}
+.legs li:last-child{border-bottom:1px solid var(--rule)}
+.legs .w{font-family:var(--serif);color:var(--accent);font-size:.98rem}
+.legs .tm{font-size:.82rem;color:var(--ink-3);grid-column:1;font-variant-numeric:tabular-nums}
+.legs .wh{grid-column:2;grid-row:1/3;font-size:.95rem;color:var(--ink)}
+.legs .wh small{display:block;font-size:.82rem;color:var(--ink-3);margin-top:.15rem}
+.legs .wh small.warn{color:#B4802C}
+
+.facts{margin:0;display:grid;grid-template-columns:6.6rem 1fr;border-top:1px solid var(--rule)}
+.facts dt,.facts dd{margin:0;padding:.6rem 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.facts dt{color:var(--ink-3);font-size:.8rem;letter-spacing:.04em;padding-top:.7rem}
+.facts dd{color:var(--ink-2);line-height:1.6}
+
+.opts{list-style:none;margin:0;padding:0}
+.opts li{padding:.75rem 0;border-top:1px solid var(--rule);font-size:.9rem;color:var(--ink-2);line-height:1.6}
+.opts li:last-child{border-bottom:1px solid var(--rule)}
+.opts b{display:block;font-family:var(--serif);font-weight:500;color:var(--ink);font-size:1rem}
+.opts .watch{display:block;color:var(--ink-3);font-size:.84rem}
+
+.tprog{height:6px;border-radius:99px;background:var(--linen-3);overflow:hidden;margin:.2rem 0 .35rem}
+.tprog i{display:block;height:100%;background:var(--fill,var(--accent));border-radius:99px;transition:width .3s}
+.tproglbl{font-size:.8rem;color:var(--ink-3);margin:0 0 1rem;font-variant-numeric:tabular-nums}
+.tcard{background:#FDFCF9;border:1px solid var(--rule);border-radius:10px;margin-bottom:.7rem;overflow:hidden}
+.tcard h4{margin:0;padding:.6rem .9rem;font:500 .98rem var(--serif);color:var(--accent);
+  display:flex;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--rule)}
+.tcard h4 span{font:400 .78rem var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums;align-self:center}
+.titem{display:flex;align-items:flex-start;gap:.6rem;padding:.55rem .9rem;border-bottom:1px solid rgba(62,58,52,.07);cursor:pointer;font-size:.92rem;color:var(--ink);line-height:1.5}
+.titem:last-child{border-bottom:none}
+.titem input{width:18px;height:18px;margin:.12rem 0 0;flex:0 0 auto;accent-color:var(--fill,var(--accent))}
+.titem .tt{flex:1}
+.titem .due{flex:0 0 auto;font-size:.78rem;color:#B4802C;padding-top:.15rem}
+.titem.done .tt,.titem.done .due{color:var(--ink-3);text-decoration:line-through}
+
 /* ---------- whimsy ---------- */
 .sunart{display:block;width:200px;max-width:62%;height:auto;margin:0 auto .4rem;color:var(--ink-3)}
 .sign .nail{
@@ -680,33 +732,128 @@ const PLACES = [
 {
   id:'dr', scope:'world', set:{y:2027,m:1},
   moment:'Being one island away, just in case, and getting a beach out of it.',
-  name:'Dominican Republic', tag:'Near Isa\u2019s softball week, solo',
+  name:'Dominican Republic', tag:'Near Isa’s softball week, solo',
   accent:'#B8566E', horizon:'islands', art:'img/dr.jpg',
-  region:'Punta Cana \u00b7 La Romana \u00b7 Juan Dolio',
-  days:'7 days', budget:'in planning', when:'Jan 10\u201316, 2027',
-  why:'Not a holiday so much as a decision \u2014 Isa is in Juan Dolio with her college team for a week of games, and you would rather be an hour away than an ocean away. You do not expect to see her. So the trip has to work on its own terms: a pristine beach, food worth eating, wifi good enough to work, and somewhere quiet without an animation team shouting at the pool.',
+  region:'Bayahibe · La Romana · Punta Cana',
+  days:'7 days', budget:'~$3,300 + 22,500 mi', when:'Jan 10–16, 2027',
+  why:'Not a holiday so much as a decision — Isa is in Juan Dolio with her college team for a week of games, and you would rather be an hour away than an ocean away. So the trip has to work on its own terms: a pristine beach, food worth eating, wifi good enough to work, and somewhere quiet. That turned out to be Secrets La Romana in Bayahibe — adults only, all-inclusive, four nights on the water.',
   itin:[
-   {d:'1',t:'Fly into Punta Cana',x:'PUJ, then transfer west toward wherever you settle on. Uber rather than a rental car.',cost:'\u2014'},
-   {d:'2\u20135',t:'Beach, work, and proximity',x:'Mornings on the sand, work when you need to, and the comfort of being close enough if anything comes up.',cost:'\u2014'},
-   {d:'6',t:'Somewhere new',x:'First time in the DR \u2014 worth one day seeing something beyond the resort gate.',cost:'\u2014'},
-   {d:'7',t:'Fly home',x:'\u2014',cost:'\u2014'}
+   {d:'1',t:'Sun Jan 10 · Indianapolis to Miami',x:'AA 1779, 11:25 AM to 2:16 PM. Collect your bag — the two directions are separate bookings, so nothing checks through. Overnight in Miami.',cost:'Miami hotel not booked yet'},
+   {d:'2',t:'Mon Jan 11 · Miami to Punta Cana, then Bayahibe',x:'AA 3209, 8:20 to 11:52 AM. Fill in the e-Ticket before you fly. Private transfer west to the resort, about 1 to 1.5 hours. Check in from 3:00 PM.',cost:'Transfer not booked yet'},
+   {d:'3–5',t:'Jan 12–14 · Beach, work, and proximity',x:'All-inclusive days at Secrets. Mornings on the sand, work when you need to, and one day with a private driver to see Isa’s team play, once the schedule is out. Saona Island is the classic boat day from Bayahibe if you want one.',cost:'Meals and drinks included'},
+   {d:'6',t:'Fri Jan 15 · Back to Punta Cana and Miami',x:'Check out at noon (ask for late checkout). Leave about 2:00 PM for AA 3274, 5:05 to 6:56 PM. Overnight in Miami.',cost:'Transfer and Miami hotel not booked yet'},
+   {d:'7',t:'Sat Jan 16 · Home',x:'AA 1779, 7:58 to 10:59 AM. An airport hotel makes the early flight easy.',cost:'—'}
   ],
   stay:[
-   {n:'Still deciding', u:'https://www.godominicanrepublic.com', rate:'open',
-    x:'Now open to all-inclusive for this one. Priorities: pristine beach, good food, reliable wifi, quiet property, and no premium-liquor upcharge you would never use.'}
+   {n:'Secrets La Romana Resort & Spa', u:'https://www.hyatt.com/secrets/secrets-la-romana', rate:'$781/night',
+    x:'Booked, Jan 11–15. Adults only, all-inclusive, on Playa Bayahibe. Preferred Club Ocean View with a balcony. Full details on the Stay tab.'},
+   {n:'Miami airport hotel, two nights', u:'https://www.google.com/travel/hotels/Miami%20International%20Airport', rate:'open',
+    x:'Sun Jan 10 and Fri Jan 15. A hotel with a free airport shuttle fits both the morning connection and the 7:58 AM flight home.'}
   ],
   dontmiss:[
-   '<b>Mangú</b> for breakfast \u2014 mashed plantain with pickled onions, salami and fried cheese.',
-   '<b>Sancocho</b> \u2014 the national stew, worth seeking out away from a buffet.',
-   '<b>Fresh cacao and coffee</b> \u2014 both grown here and both worth bringing home.'
+   '<b>Mangú</b> for breakfast — mashed plantain with pickled onions, salami and fried cheese.',
+   '<b>Sancocho</b> — the national stew, worth seeking out away from a buffet.',
+   '<b>Fresh cacao and coffee</b> — both grown here and both worth bringing home.',
+   '<b>Altos de Chavón</b> — a stone village above the Chavón River near La Romana, twenty minutes from the resort. Go late afternoon for the light.',
+   '<b>Saona Island</b> — the boat day everyone takes from Bayahibe. Book a smaller boat if you can.'
+  ],
+  costs:[
+   {n:'Flights — award tickets', v:'22,500 mi + $155'},
+   {n:'Secrets La Romana, 4 nights before taxes', v:'$3,126'},
+   {n:'Miami hotels, transfers, bags, tips', v:'not yet'},
+   {n:'Known so far', v:'~$3,281 + 22,500 mi'}
   ],
   tips:[
-   'Isa is in Juan Dolio, not Santo Domingo. La Romana sits roughly between there and Punta Cana.',
-   'Uber works well in the resort corridors and is your stated preference over driving.',
-   'Confirm wifi quality directly with the property \u2014 resort wifi is the usual weak point for working.'
+   'Isa is in Juan Dolio, about an hour west of Bayahibe. Use a private driver who waits, not a rental car.',
+   'DR is one hour ahead of Indianapolis and Miami in January.',
+   'Bring the passport and fill in the free e-Ticket at eticket.migracion.gob.do. Ignore the paid look-alike sites.',
+   'Confirm wifi quality directly with the property — resort wifi is the usual weak point for working.'
   ],
   links:[
+   {l:'Secrets La Romana',u:'https://www.hyatt.com/secrets/secrets-la-romana'},
+   {l:'DR e-Ticket',u:'https://eticket.migracion.gob.do'},
    {l:'Go Dominican Republic',u:'https://www.godominicanrepublic.com'}
+  ],
+  /* Booked-trip tabs. Any chapter can carry these; the chapter grows folder tabs when it does. */
+  tabs:[
+   {id:'flights', l:'Flights', sec:[
+    {h:'Your flights', legs:[
+     {when:'Sun Jan 10', time:'11:25 AM → 2:16 PM', what:'AA 1779 · Indianapolis → Miami', note:'Seat 12A'},
+     {when:'Mon Jan 11', time:'8:20 → 11:52 AM', what:'AA 3209 · Miami → Punta Cana', note:'No seat yet', warn:1},
+     {when:'Fri Jan 15', time:'5:05 → 6:56 PM', what:'AA 3274 · Punta Cana → Miami', note:'Seat 20A'},
+     {when:'Sat Jan 16', time:'7:58 → 10:59 AM', what:'AA 1779 · Miami → Indianapolis', note:'Seat 12A'}
+    ]},
+    {h:'Good to know', tips:[
+     'Times are the latest American schedule changes, not the original August times.',
+     'Two separate bookings, outbound and return. Bags do not check through — collect and re-check in Miami both ways.',
+     'Checked bags are not included. First bag is about $45 online going out and $53 coming back, more at the airport.',
+     'Confirmation codes are in your trip doc and the American app.'
+    ]},
+    {h:'Before you fly', tips:[
+     'A US passport is enough, no visa. Check the expiry date — airlines may still want six months.',
+     'Fill in the free <b>e-Ticket</b> a few days before Jan 11, and the departure one before Jan 15. Keep the QR code on your phone.',
+     'The tourist card is usually already in the airfare.'
+    ]}
+   ]},
+   {id:'stay', l:'Stay', sec:[
+    {h:'Secrets La Romana Resort & Spa', facts:[
+     ['Dates','Mon Jan 11, 3:00 PM → Fri Jan 15, 12:00 PM · 4 nights'],
+     ['Room','Preferred Club Ocean View, 2 queens, balcony'],
+     ['Rate','$781.47 a night · $3,125.88 before taxes'],
+     ['Deposit','100% due about Dec 12'],
+     ['Free cancel','Until about Dec 28, then 100% penalty'],
+     ['Requests','Quiet room. Building 8 or 9, floor 5 or 6, away from elevators — not yet sent to the resort'],
+     ['Address','Playa Bayahibe, La Romana · +1 809-221-8880']
+    ]},
+    {h:'Miami, both ways', tips:[
+     '<b>Sun Jan 10</b> — about 18 hours between flights. Not booked.',
+     '<b>Fri Jan 15</b> — about 13 hours, with a 7:58 AM flight home. Not booked. An airport hotel with a free shuttle is the easy answer.'
+    ]}
+   ]},
+   {id:'around', l:'Getting around', sec:[
+    {h:'Airport transfers', tips:[
+     'Punta Cana airport to Bayahibe is about 1 to 1.5 hours by road. Book a private transfer both ways — Hyatt points to Amstar on the confirmation.',
+     'Going home, leave the resort about 2:00 PM for the 5:05 PM flight.'
+    ]},
+    {h:'Seeing Isa', tips:[
+     'First find out where and when the team plays. Then book a private driver for that day who waits and brings you back.',
+     'Agree the price and the waiting time up front. Point to point, La Romana to Santo Domingo runs about $24 a person; a full day with waiting costs more.'
+    ]},
+    {h:'Your options', rows:[
+     ['Private driver for the day','Isa’s games. The driver waits and drives you back.','Agree price and waiting time in advance'],
+     ['Resort taxi or app ride','Short trips around Bayahibe and La Romana','Only hotel-arranged or app taxis'],
+     ['Rental car','Full freedom','Fast, aggressive traffic, motorbikes, dark roads at night. Recommendation: skip it']
+    ]}
+   ]},
+   {id:'todo', l:'To-do', todo:[
+    {h:'This week', items:[
+     {id:'deposit', t:'Check the resort deposit was charged and the final price with taxes', due:'Dec 12'}
+    ]},
+    {h:'Before the end of December', items:[
+     {id:'final', t:'Decide the stay is final — after this, cancelling costs 100%', due:'Dec 28'},
+     {id:'mia', t:'Book Miami hotels for Jan 10 and Jan 15'},
+     {id:'xfer', t:'Book round-trip private transfers, airport ↔ resort'},
+     {id:'concierge', t:'Re-send the room request to the resort concierge'},
+     {id:'seat', t:'Pick a seat on AA 3209, Miami → Punta Cana'},
+     {id:'late', t:'Ask for late checkout or a day-use room on Jan 15'}
+    ]},
+    {h:'Isa and the week itself', items:[
+     {id:'isa', t:'Find out where and when Isa’s team plays'},
+     {id:'driver', t:'Book a private driver for game day'},
+     {id:'acts', t:'Plan anything for Jan 12–14 (Saona, spa, Altos de Chavón)'},
+     {id:'insur', t:'Travel insurance, if you want it'}
+    ]},
+    {h:'Home side', items:[
+     {id:'chico', t:'Arrange Chico’s care, Jan 10–16'},
+     {id:'parking', t:'Indianapolis airport parking or a ride'},
+     {id:'cal', t:'Move calendar clashes on Jan 12, 15 and 16'}
+    ]},
+    {h:'Just before you go', items:[
+     {id:'passport', t:'Check the passport expiry date'},
+     {id:'etin', t:'Fill in the arrival e-Ticket', due:'Jan 8–10'},
+     {id:'etout', t:'Fill in the departure e-Ticket', due:'by Jan 15'}
+    ]}
+   ]}
   ]
 },
 {
@@ -1501,6 +1648,7 @@ function rec(id){
   if(DB[id].updated===undefined) DB[id].updated=0;
   if(DB[id].plan===undefined) DB[id].plan=null;
   if(!Array.isArray(DB[id].imgs)) DB[id].imgs=[];
+  if(!DB[id].todo || typeof DB[id].todo!=='object') DB[id].todo={};
   return DB[id];
 }
 function touch(id){ rec(id).updated=Date.now(); }
@@ -1675,6 +1823,70 @@ const filtersEl=document.getElementById('filters');
 /* ---------- chapter view ---------- */
 const viewEl=document.getElementById('view');
 
+/* ---------- booked-trip tabs ---------- */
+function todoCount(p,r){
+  let done=0,tot=0;
+  (p.tabs||[]).forEach(t=>(t.todo||[]).forEach(g=>g.items.forEach(it=>{tot++; if(r.todo[it.id]) done++;})));
+  return {done,tot,pct:tot?Math.round(done/tot*100):0};
+}
+function tabBar(p,r){
+  const c=todoCount(p,r);
+  const all=[{id:'plan',l:'The plan'}].concat(p.tabs);
+  return `<nav class="ftabs" aria-label="Trip sections"><div class="in" role="tablist">${all.map(t=>
+    `<button class="ftab" role="tab" data-t="${t.id}" aria-selected="false">${t.l}${
+      t.todo?`<span class="pct" id="todoPct">${c.pct}%</span>`:''}</button>`).join('')}</div></nav>`;
+}
+function tabSec(x){
+  let body='';
+  if(x.legs) body=`<ul class="legs">${x.legs.map(g=>`<li><span class="w">${g.when}</span>
+    <span class="tm">${g.time}</span><span class="wh">${g.what}${g.note?`<small${g.warn?' class="warn"':''}>${g.note}</small>`:''}</span></li>`).join('')}</ul>`;
+  if(x.facts) body=`<dl class="facts">${x.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>`;
+  if(x.rows) body=`<ul class="opts">${x.rows.map(o=>`<li><b>${o[0]}</b>${o[1]}<span class="watch">${o[2]}</span></li>`).join('')}</ul>`;
+  if(x.tips) body=`<ul class="tips">${x.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  return `<div class="sec"><h3>${x.h}</h3>${body}</div>`;
+}
+function tabPanel(t,r){
+  let inner='';
+  if(t.sec) inner=t.sec.map(tabSec).join('');
+  if(t.todo) inner=`<div class="sec"><h3>What’s left</h3>
+    <div class="tprog"><i id="todoBar"></i></div><p class="tproglbl" id="todoLbl"></p>
+    ${t.todo.map(g=>`<div class="tcard"><h4>${g.h}<span data-g="${g.h}"></span></h4>${g.items.map(it=>
+      `<label class="titem${r.todo[it.id]?' done':''}"><input type="checkbox" data-id="${it.id}"${r.todo[it.id]?' checked':''}>
+       <span class="tt">${it.t}</span>${it.due?`<span class="due">${it.due}</span>`:''}</label>`).join('')}</div>`).join('')}
+    <p class="note">Ticks save on this device, and sync when you have entered your access code.</p></div>`;
+  return `<div class="tpanel" data-p="${t.id}" role="tabpanel" hidden>${inner}</div>`;
+}
+function wireTabs(p,r){
+  const bar=viewEl.querySelector('.viewbar');
+  if(bar) viewEl.style.setProperty('--barh',bar.offsetHeight+'px');
+  const tabs=[...viewEl.querySelectorAll('.ftab')], panels=[...viewEl.querySelectorAll('.tpanel')];
+  const show=(id,scroll)=>{
+    tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+    panels.forEach(x=>x.hidden=x.dataset.p!==id);
+    CFG.tab=Object.assign(CFG.tab||{},{[p.id]:id}); saveCfg();
+    if(scroll){ const n=viewEl.querySelector('.ftabs'); if(n && viewEl.scrollTop>n.offsetTop) viewEl.scrollTop=n.offsetTop; }
+  };
+  tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t,true);b.scrollIntoView({block:'nearest',inline:'nearest'});});
+  const last=(CFG.tab||{})[p.id];
+  show(tabs.some(b=>b.dataset.t===last)?last:'plan',false);
+  const paint=()=>{
+    const c=todoCount(p,r);
+    const bar_=document.getElementById('todoBar'); if(bar_) bar_.style.width=c.pct+'%';
+    const l=document.getElementById('todoLbl'); if(l) l.textContent=`${c.done} of ${c.tot} done`;
+    const pc=document.getElementById('todoPct'); if(pc) pc.textContent=c.pct+'%';
+    viewEl.querySelectorAll('.tcard').forEach(card=>{
+      const boxes=[...card.querySelectorAll('input')];
+      card.querySelector('h4 span').textContent=`${boxes.filter(x=>x.checked).length}/${boxes.length}`;
+    });
+  };
+  viewEl.querySelectorAll('.titem input').forEach(cb=>cb.onchange=()=>{
+    if(cb.checked) r.todo[cb.dataset.id]=true; else delete r.todo[cb.dataset.id];
+    cb.closest('.titem').classList.toggle('done',cb.checked);
+    touch(p.id); save(); paint();
+  });
+  paint();
+}
+
 function open(id){
   const p=PLACES.find(x=>x.id===id),r=rec(id);
   viewEl.style.setProperty('--accent',inkAccent(p.accent));
@@ -1698,6 +1910,8 @@ function open(id){
     <div class="vital"><dt>Where you stand</dt><dd id="statdisp">${r.status}</dd></div>
   </dl>
 
+  ${p.tabs?tabBar(p,r):''}
+  <div class="tpanel" data-p="plan" role="tabpanel">
   <p class="moment">${p.moment||''}</p>
 
   <div class="sec why"><h3>Why this one</h3><p>${p.why}</p></div>
@@ -1775,6 +1989,9 @@ function open(id){
     <p class="saved" id="saved"></p>
   </div>
 
+  </div>
+  ${p.tabs?p.tabs.map(t=>tabPanel(t,r)).join(''):''}
+
   <div class="foot">Chapter ${PLACES.indexOf(p)+1} of ${PLACES.length}</div>`;
 
   viewEl.classList.add('open');
@@ -1783,6 +2000,7 @@ function open(id){
   document.getElementById('back').focus();
 
   document.getElementById('back').onclick=close;
+  if(p.tabs) wireTabs(p,r);
 
   const wy=document.getElementById('wYear'), wm=document.getElementById('wMon'),
         wn=document.getElementById('wNote');
