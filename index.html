@@ -734,21 +734,19 @@ const PLACES = [
   moment:'Being one island away, just in case, and getting a beach out of it.',
   name:'Dominican Republic', tag:'Near Isa’s softball week, solo',
   accent:'#B8566E', horizon:'islands', art:'img/dr.jpg',
-  region:'Bayahibe · La Romana · Punta Cana',
-  days:'7 days', budget:'~$3,300 + 22,500 mi', when:'Jan 10–16, 2027',
-  why:'Not a holiday so much as a decision — Isa is in Juan Dolio with her college team for a week of games, and you would rather be an hour away than an ocean away. So the trip has to work on its own terms: a pristine beach, food worth eating, wifi good enough to work, and somewhere quiet. That turned out to be Secrets La Romana in Bayahibe — adults only, all-inclusive, four nights on the water.',
+  region:'Santo Domingo · Bayahibe · Punta Cana',
+  days:'7 days', budget:'~$3,130 + miles', when:'Jan 10–16, 2027',
+  why:'Not a holiday so much as a decision — Isa is in Juan Dolio with her college team for a week of games, and you would rather be an hour away than an ocean away. So the trip has to work on its own terms: a pristine beach, food worth eating, wifi good enough to work, and somewhere quiet. That turned out to be Secrets La Romana in Bayahibe — adults only, all-inclusive, on the water.',
   itin:[
-   {d:'1',t:'Sun Jan 10 · Indianapolis to Miami',x:'AA 1779, 11:25 AM to 2:16 PM. Collect your bag — the two directions are separate bookings, so nothing checks through. Overnight in Miami.',cost:'Miami hotel not booked yet'},
-   {d:'2',t:'Mon Jan 11 · Miami to Punta Cana, then Bayahibe',x:'AA 3209, 8:20 to 11:52 AM. Fill in the e-Ticket before you fly. Private transfer west to the resort, about 1 to 1.5 hours. Check in from 3:00 PM.',cost:'Transfer not booked yet'},
-   {d:'3–5',t:'Jan 12–14 · Beach, work, and proximity',x:'All-inclusive days at Secrets. Mornings on the sand, work when you need to, and, if it feels right, a trip to watch Isa’s team play once the schedule is out — the concierge arranges the ride. Saona Island is the classic boat day from Bayahibe if you want one.',cost:'Meals and drinks included'},
-   {d:'6',t:'Fri Jan 15 · Back to Punta Cana and Miami',x:'Check out at noon (ask for late checkout). Leave about 2:00 PM for AA 3274, 5:05 to 6:56 PM. Overnight in Miami.',cost:'Transfer and Miami hotel not booked yet'},
-   {d:'7',t:'Sat Jan 16 · Home',x:'AA 1779, 7:58 to 10:59 AM. An airport hotel makes the early flight easy.',cost:'—'}
+   {d:'1',t:'Sun Jan 10 · Indianapolis to Punta Cana, on to Santo Domingo',x:'AA 1283, 6:00 to 9:07 AM to Miami, then AA 1533, 12:23 to 4:07 PM to Punta Cana. Separate bookings, so collect your bag in Miami and re-check it. Fill in the e-Ticket before you fly. A pre-booked licensed transfer takes you to Santo Domingo, about 2.5 hours, arriving around 7:30 PM.',cost:'Santo Domingo hotel not booked yet'},
+   {d:'2',t:'Mon Jan 11 · Isa’s game, then the beach',x:'Watch Isa’s team play in Santo Domingo. Afterward, a transfer east to Secrets in Bayahibe, about 2 hours. Check-in is from 3:00 PM.',cost:'Transfer not booked yet'},
+   {d:'3–5',t:'Jan 12–14 · Beach, work, and proximity',x:'All-inclusive days at Secrets. Mornings on the sand, work when you need to, and another game if it feels right — the concierge arranges the ride. Saona Island is the classic boat day from Bayahibe if you want one.',cost:'Meals and drinks included'},
+   {d:'6',t:'Fri Jan 15 · Last full day',x:'The Secrets booking currently ends at noon today, but you fly tomorrow. Extend one night or move somewhere for the last night.',cost:'Night of Jan 15 not covered yet'},
+   {d:'7',t:'Sat Jan 16 · Home, on the same flight as Isa',x:'Leave the resort about 9:30 AM for AA 2894, 1:17 PM nonstop to Indianapolis, landing 4:57 PM.',cost:'Transfer not booked yet'}
   ],
   stay:[
    {n:'Secrets La Romana Resort & Spa', u:'https://www.hyatt.com/secrets/en-US/seclr-secrets-la-romana-resort-spa', rate:'$781/night',
-    x:'Booked, Jan 11–15. Adults only, all-inclusive, on Playa Bayahibe. Preferred Club Ocean View with a balcony. Full details on the Stay tab.'},
-   {n:'Miami airport hotel, two nights', u:'https://www.google.com/travel/hotels/Miami%20International%20Airport', rate:'open',
-    x:'Sun Jan 10 and Fri Jan 15. A hotel with a free airport shuttle fits both the morning connection and the 7:58 AM flight home.'}
+    x:'Booked Jan 11–15. Adults only, all-inclusive, on Playa Bayahibe. Preferred Club Ocean View with a balcony. You spend Jan 10 in Santo Domingo, and the night of Jan 15 still needs covering. Details on the Stay tab.'}
   ],
   dontmiss:[
    '<b>Mangú</b> for breakfast — mashed plantain with pickled onions, salami and fried cheese.',
@@ -758,14 +756,15 @@ const PLACES = [
    '<b>Saona Island</b> — the boat day everyone takes from Bayahibe. Book a smaller boat if you can.'
   ],
   costs:[
-   {n:'Flights — award tickets', v:'22,500 mi + $155'},
+   {n:'Flights — award tickets, rebooked Dec 10', v:'miles'},
    {n:'Secrets La Romana, 4 nights before taxes', v:'$3,126'},
-   {n:'Miami hotels, transfers, bags, tips', v:'not yet'},
-   {n:'Known so far', v:'~$3,281 + 22,500 mi'}
+   {n:'Nights of Jan 10 and 15, transfers, tips', v:'not yet'},
+   {n:'Known so far', v:'~$3,130 + miles'}
   ],
   tips:[
-   'Isa is in Juan Dolio, about an hour west of Bayahibe. If you go to a game, let the resort concierge arrange the ride. No rental car needed.',
-   'DR is one hour ahead of Indianapolis and Miami in January.',
+   'Isa is in Juan Dolio, about an hour west of Bayahibe. You plan to see Monday’s game in Santo Domingo. For any other game, let the resort concierge arrange the ride. No rental car needed.',
+   'You and Isa fly home on the same flight, AA 2894 on Jan 16.',
+   'DR is one hour ahead of Indianapolis in January.',
    'Bring the passport and fill in the free e-Ticket at eticket.migracion.gob.do. Ignore the paid look-alike sites.',
    'Confirm wifi quality directly with the property — resort wifi is the usual weak point for working.'
   ],
@@ -778,20 +777,18 @@ const PLACES = [
   tabs:[
    {id:'flights', l:'Flights', sec:[
     {h:'Your flights', legs:[
-     {when:'Sun Jan 10', time:'11:25 AM → 2:16 PM', what:'AA 1779 · Indianapolis → Miami', note:'Seat 12A'},
-     {when:'Mon Jan 11', time:'8:20 → 11:52 AM', what:'AA 3209 · Miami → Punta Cana', note:'No seat yet', warn:1},
-     {when:'Fri Jan 15', time:'5:05 → 6:56 PM', what:'AA 3274 · Punta Cana → Miami', note:'Seat 20A'},
-     {when:'Sat Jan 16', time:'7:58 → 10:59 AM', what:'AA 1779 · Miami → Indianapolis', note:'Seat 12A'}
+     {when:'Sun Jan 10', time:'6:00 → 9:07 AM', what:'AA 1283 · Indianapolis → Miami', note:'Seat 16D, Main Cabin Extra'},
+     {when:'Sun Jan 10', time:'12:23 → 4:07 PM', what:'AA 1533 · Miami → Punta Cana', note:'Seat 14D · bag prepaid'},
+     {when:'Sat Jan 16', time:'1:17 → 4:57 PM', what:'AA 2894 · Punta Cana → Indianapolis, nonstop', note:'Seat 16C, Main Cabin Extra · bag prepaid · same flight as Isa'}
     ]},
     {h:'Good to know', tips:[
-     'Times are the latest American schedule changes, not the original August times.',
-     'Two separate bookings, outbound and return. Bags do not check through — collect and re-check in Miami both ways.',
-     'Checked bags are not included. First bag is about $45 online going out and $53 coming back, more at the airport.',
+     'Rebooked Dec 10. The old Miami-overnight flights are cancelled, so no Miami hotels needed.',
+     'The two Jan 10 flights are separate bookings. Collect your bag in Miami and re-check it — you have about three hours there.',
      'Confirmation codes are in your trip doc and the American app.'
     ]},
     {h:'Before you fly', tips:[
      'A US passport is enough, no visa. Check the expiry date — airlines may still want six months.',
-     'Fill in the free <b>e-Ticket</b> a few days before Jan 11, and the departure one before Jan 15. Keep the QR code on your phone.',
+     'Fill in the free <b>e-Ticket</b> a few days before Jan 10, and the departure one before Jan 16. Keep the QR code on your phone.',
      'The tourist card is usually already in the airfare.'
     ]}
    ]},
@@ -805,15 +802,19 @@ const PLACES = [
      ['Requests','Quiet room. Building 8 or 9, floor 5 or 6, away from elevators — not yet sent to the resort'],
      ['Address','Playa Bayahibe, La Romana · +1 809-221-8880']
     ]},
-    {h:'Miami, both ways', tips:[
-     '<b>Sun Jan 10</b> — about 18 hours between flights. Not booked.',
-     '<b>Fri Jan 15</b> — about 13 hours, with a 7:58 AM flight home. Not booked. An airport hotel with a free shuttle is the easy answer.'
+    {h:'Sun Jan 10 · Santo Domingo', tips:[
+     'One night near Isa’s Monday game. Not booked yet. Pick somewhere close to the field once you know where they play, with a 24-hour front desk.'
+    ]},
+    {h:'Fri Jan 15 · still open', tips:[
+     'The Secrets booking ends at noon, and you fly the next afternoon. Simplest fix: ask Hyatt to add one night to the same booking, so you never change rooms.'
     ]}
    ]},
    {id:'around', l:'Getting around', sec:[
     {h:'Airport transfers', tips:[
-     'Punta Cana airport to Bayahibe is about 1 to 1.5 hours by road. Book a private transfer both ways — Hyatt points to Amstar on the confirmation.',
-     'Going home, leave the resort about 2:00 PM for the 5:05 PM flight.'
+     'Hyatt points to Amstar on the confirmation for transfers.',
+     '<b>Sun Jan 10</b> — Punta Cana airport to Santo Domingo, about 2.5 hours. You land at 4:07 PM, so most of the drive is after dark: book a licensed private transfer ahead, with the driver meeting you inside the terminal.',
+     '<b>Mon Jan 11</b> — Santo Domingo to Secrets in Bayahibe after the game, about 2 hours. Book it with the same company, or ask Secrets to send a car.',
+     '<b>Sat Jan 16</b> — leave the resort about 9:30 AM for the 1:17 PM flight.'
     ]},
     {h:'Seeing Isa, only if it feels right', tips:[
      'No pressure either way. First find out where and when the team plays, then decide.',
@@ -827,33 +828,53 @@ const PLACES = [
      ['Rental car','Full freedom','Fast, aggressive traffic, motorbikes, dark roads at night. Recommendation: skip it']
     ]}
    ]},
+   {id:'isa', l:'Isa', sec:[
+    {h:'Isa’s flights', legs:[
+     {when:'Sun Jan 10', time:'5:27 → 7:27 AM', what:'AA 4489 · Indianapolis → Philadelphia'},
+     {when:'Sun Jan 10', time:'8:55 AM → 2:00 PM', what:'AA 2641 · Philadelphia → Punta Cana', note:'Lands about two hours before you'},
+     {when:'Sat Jan 16', time:'1:17 → 4:57 PM', what:'AA 2894 · Punta Cana → Indianapolis, nonstop', note:'Same flight as you'}
+    ]},
+    {h:'Where she stays', facts:[
+     ['Hotel','Coral Costa Caribe Beach Resort, all-inclusive'],
+     ['Area','Juan Dolio, on the beach, east of Santo Domingo'],
+     ['From you','About an hour west of Bayahibe by road'],
+     ['Dates','Jan 10–16, with her college softball team']
+    ]},
+    {h:'Games', tips:[
+     '<b>Mon Jan 11</b> — game in Santo Domingo. You plan to be there, staying the night before in the city.'
+    ]},
+    {h:'Still to find out', tips:[
+     'The full game schedule and fields — dates, times, and the exact venue for Monday.',
+     'Whether parents may visit the team hotel, and the team’s rules for meeting up.',
+     'A coach or team-parent contact for the week.'
+    ]}
+   ]},
    {id:'todo', l:'To-do', todo:[
     {h:'This week', items:[
      {id:'deposit', t:'Check the resort deposit was charged and the final price with taxes', due:'Dec 12'}
     ]},
     {h:'Before the end of December', items:[
+     {id:'sdhotel', t:'Book a Santo Domingo hotel for Jan 10, near Monday’s game'},
+     {id:'n15', t:'Cover the night of Jan 15 (ask Hyatt to add a night)'},
      {id:'final', t:'Decide the stay is final — after this, cancelling costs 100%', due:'Dec 28'},
-     {id:'mia', t:'Book Miami hotels for Jan 10 and Jan 15'},
-     {id:'xfer', t:'Book round-trip private transfers, airport ↔ resort'},
-     {id:'concierge', t:'Re-send the room request to the resort concierge'},
-     {id:'seat', t:'Pick a seat on AA 3209, Miami → Punta Cana'},
-     {id:'late', t:'Ask for late checkout or a day-use room on Jan 15'}
+     {id:'xfer', t:'Book transfers: airport → Santo Domingo, Santo Domingo → Secrets, Secrets → airport'},
+     {id:'concierge', t:'Re-send the room request to the resort concierge'}
     ]},
     {h:'Isa and the week itself', items:[
-     {id:'isa', t:'Find out where and when Isa’s team plays'},
+     {id:'isa', t:'Get the exact venue and time for Monday’s game, and the rest of the schedule'},
      {id:'driver', t:'If going to a game, ask the concierge to arrange the ride'},
-     {id:'acts', t:'Plan anything for Jan 12–14 (Saona, spa, Altos de Chavón)'},
+     {id:'acts', t:'Plan anything for Jan 12–15 (Saona, spa, Altos de Chavón)'},
      {id:'insur', t:'Travel insurance, if you want it'}
     ]},
     {h:'Home side', items:[
      {id:'chico', t:'Arrange Chico’s care, Jan 10–16'},
-     {id:'parking', t:'Indianapolis airport parking or a ride'},
-     {id:'cal', t:'Move calendar clashes on Jan 12, 15 and 16'}
+     {id:'parking', t:'Indianapolis airport parking or a ride (6:00 AM flight)'},
+     {id:'cal', t:'Move calendar clashes during the trip'}
     ]},
     {h:'Just before you go', items:[
      {id:'passport', t:'Check the passport expiry date'},
-     {id:'etin', t:'Fill in the arrival e-Ticket', due:'Jan 8–10'},
-     {id:'etout', t:'Fill in the departure e-Ticket', due:'by Jan 15'}
+     {id:'etin', t:'Fill in the arrival e-Ticket', due:'by Jan 10'},
+     {id:'etout', t:'Fill in the departure e-Ticket', due:'by Jan 16'}
     ]}
    ]}
   ]
